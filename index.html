@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>🎂 Caccia al Tesoro</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #ffb6c1, #ffe4b5);
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      text-align: center;
+      word-break: break-word;
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 2rem;
+      word-break: break-word;
+    }
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+    .challenge {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 16px;
+      background: #fff7fb;
+      border: 2px dashed #ff7aa2;
+      max-height: 180px;
+      overflow-y: auto;
+      word-break: break-word;
+    }
+    .challenge-img {
+      width: 100%;
+      max-width: 320px;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    button {
+      margin-top: 22px;
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      background: #ff5c8a;
+      color: white;
+      transition: 0.2s ease;
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+    input {
+      width: 100%;
+      margin-top: 14px;
+      padding: 14px;
+      font-size: 1.2rem;
+      border-radius: 12px;
+      border: 2px solid #ffd1dc;
+      text-align: center;
+      letter-spacing: 4px;
+    }
+    .hidden {
+      display: none;
+    }
+    .code-hint {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: #666;
+    }
+    .success {
+      color: #0a8a38;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+    .error {
+      color: #d60032;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+    .footer {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: #888;
+    }
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+      p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="app"></div>
+  <script>
+    const challenges = [
+      {
+        title: "Sfida 1",
+        text: "Trova il posto dove iniziano le mattine ☕",
+        code: "1234",
+        img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        title: "Sfida 2",
+        text: "Guarda sotto la cosa più morbida della casa 🛏️",
+        code: "1234",
+        img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        title: "Sfida 3",
+        text: "Vai dove sono custoditi i tesori freddi ❄️",
+        code: "1234",
+        img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        title: "Tesoro Finale",
+        text: "La tua sorpresa finale ti aspetta dove riposano le scarpe 👟🎁",
+        code: "1234",
+        img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80"
+      }
+    ];
+    const now = new Date();
+    const params = new URLSearchParams(window.location.search);
+    const birthdayDate = params.get("birth") ? params.get("birth") : "2026-06-01";
+    const currentDate = params.get("date") ? params.get("date") : [
+      now.getFullYear(),
+      String(now.getMonth() + 1).padStart(2, "0"),
+      String(now.getDate()).padStart(2, "0")
+    ].join("-");
+    const currentTime = params.get("hh") ? parseInt(params.get("hh")) : now.getHours();
+    const app = document.getElementById("app");
+    let currentChallenge = 0
+    function renderTooEarly() {
+      app.innerHTML = `
+<h1>🎂 Caccia al Tesoro</h1>
+<p>È troppo presto...</p>
+<p>L'avventura non è ancora iniziata 👀</p>
+<div class="footer">Torna alla mezzanotte del 1 giugno 2026 ✨</div>
+`;
+    }
+    function renderBirthdayMessage() {
+      app.innerHTML = `
+<h1>🎉 BUON COMPLEANNO 🎉</h1>
+<p>Oggi è il TUO giorno 🥳</p>
+<p>La tua caccia al tesoro inizierà più tardi...</p>
+<p>Imposta la sveglia per le <strong>07:00</strong> ⏰</p>
+`;
+    }
+    function renderChallenge(index) {
+        const challenge = challenges[index];
+        if (!challenge) {
+            app.innerHTML = `
+<h1>🏆 Caccia al Tesoro Completata!</h1>
+<p>Hai risolto tutte le sfide 🎉</p>
+<p>Ora vai a prendere il tuo tesoro di compleanno 💝</p>
+<button id="resetBtn" style="background:#999;">Azzera Progressi</button>
+`;
+            document.getElementById("resetBtn").addEventListener("click", () => {
+                const confirmReset = confirm("Sei sicuro di voler azzerare i progressi della caccia al tesoro?");
+                if (confirmReset) {
+                    currentChallenge = 0
+                    localStorage.setItem("challengeIndex", currentChallenge);
+                    renderChallenge(currentChallenge);
+                }
+            });
+        } else {
+            app.innerHTML = `
+<h1>${challenge.title || "Sfida Senza Titolo"}</h1>
+${challenge.img ? `<img src="${challenge.img}" class="challenge-img" alt="Immagine sfida" />` : ""}
+<div class="challenge"><p>${challenge.text || "Nessuna descrizione disponibile."}</p></div>
+<button id="nextBtn">Vai alla Prossima Sfida</button>
+<div id="codeSection" class="hidden">
+  <input type="text" id="codeInput" placeholder="0000" maxlength="4"/>
+  <div class="code-hint">Inserisci il codice segreto che hai scoperto 🔐</div>
+  <button id="submitCode">Sblocca</button>
+  <div id="message"></div>
+</div>
+<button id="resetBtn" style="background:#999;">Azzera Progressi</button>
+`;
+            document.getElementById("nextBtn").addEventListener("click", () => {
+                document.getElementById("codeSection").classList.remove("hidden");
+            });
+            document.getElementById("resetBtn").addEventListener("click", () => {
+                const confirmReset = confirm("Sei sicuro di voler azzerare i progressi della caccia al tesoro?");
+                if (confirmReset) {
+                    currentChallenge = 0
+                    localStorage.setItem("challengeIndex", currentChallenge);
+                    renderChallenge(currentChallenge);
+                }
+            });
+            document.getElementById("submitCode").addEventListener("click", () => {
+                const entered = document.getElementById("codeInput").value;
+                const message = document.getElementById("message");
+                if (entered.length !== 4) {
+                  message.innerHTML = `<div class="error">Il codice deve essere di 4 cifre</div>`;
+                  return;
+                }
+                if (entered === challenge.code) {
+                    message.innerHTML = `<div class="success">Codice corretto! 🎉</div>`;
+                    currentChallenge++;
+                    localStorage.setItem("challengeIndex", currentChallenge);
+                    renderChallenge(currentChallenge)
+                } else {
+                    message.innerHTML = `<div class="error">Codice sbagliato 😅</div>`;
+                }
+            });
+        }
+    }
+    console.log('Time: ' + currentTime)
+    console.log('Date: ' + currentDate)
+    console.log('Birth: ' + birthdayDate)
+    if (currentDate < birthdayDate) {
+        currentChallenge = 0
+        localStorage.setItem("challengeIndex", currentChallenge);
+        renderChallenge(currentChallenge);
+        renderTooEarly();
+    } else if (currentDate == birthdayDate && currentTime < 7) {
+        currentChallenge = 0
+        localStorage.setItem("challengeIndex", currentChallenge);
+        renderChallenge(currentChallenge);
+        renderBirthdayMessage();
+    } else {
+        currentChallenge = parseInt(localStorage.getItem("challengeIndex")) || 0;
+        renderChallenge(currentChallenge);
+    }
+  </script>
+</body>
+</html>
