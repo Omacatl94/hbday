@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <!-- Prevent search engine indexing -->
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta http-equiv="X-Robots-Tag" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
@@ -45,7 +44,7 @@
     }
     .challenge {
       margin-top: 20px;
-      padding: 18px;
+      padding: 2px 4px;
       border-radius: 16px;
       background: #fff7fb;
       border: 2px dashed #ff7aa2;
@@ -56,13 +55,15 @@
     .challenge-img {
       width: 100%;
       max-width: 320px;
-      max-height: 180px;
-      object-fit: cover;
+      max-height: 320px;
+      object-fit: contain;
+      background: #f6f6f6;
       border-radius: 16px;
       margin-bottom: 16px;
       display: block;
       margin-left: auto;
       margin-right: auto;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
     }
     button {
       margin-top: 22px;
@@ -128,64 +129,140 @@
   <script>
     const challenges = [
       {
-        title: "Sfida 1",
-        text: "Trova il posto dove iniziano le mattine ☕",
-        code: "1234",
-        img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80"
+        title: "Missione 1: Dolce Risveglio",
+        text: `Come abbiamo notato, questa struttura non serve la colazione… ma oggi è indispensabile! Non possiamo partire per questa avventura senza la giusta carica di energia. ☕✨ Dove andiamo?! Semplice! Risolvi il prossimo cruciverba e scopri dove ci aspetta il nostro primo morso della giornata. 🥐🧩 A sto giro, centralo però…`,
+        code: "",
+        img: "FOTO04.jpeg"
       },
       {
-        title: "Sfida 2",
-        text: "Guarda sotto la cosa più morbida della casa 🛏️",
-        code: "1234",
-        img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80"
+        title: "Missione 2: Maritozzami un QR CODE",
+        text: `Complimenti! Sei pronta per partire ufficialmente verso la prima meta: saltiamo sullo scooter!  “Ogni colazione è una piccola promessa fatta alla giornata che sta per arrivare.” Ti aspetterà un REBUS da risolvere qui, ma per conoscerlo, dovrai trovare il timido QR CODE!`,
+        code: "",
+        img: ""
       },
       {
-        title: "Sfida 3",
-        text: "Vai dove sono custoditi i tesori freddi ❄️",
-        code: "1234",
-        img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80"
+        title: "Missione 3: Lasciati guidare.",
+        text: `Molto bene!  Forse la colazione caffè e sigaretta non è stata un'ottima idea, ma alleggerirci può aiutare nella prossima sfida. Affidati al tuo Valentino Rossi per raggiungere il nuovo punto di partenza: forza e resistenza saranno le compagne di viaggio ma il panorama ripagherà le energie profuse!`,
+        code: "",
+        img: "FOTO05.jpeg"
       },
       {
-        title: "Tesoro Finale",
-        text: "La tua sorpresa finale ti aspetta dove riposano le scarpe 👟🎁",
-        code: "1234",
-        img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80"
+        title: "Missione 4: Che fatica!",
+        text: `Ci aspettano 590 metri di dislivello.. ma a chi toccherà portare lo zaino più pesante? Chiedi ora il QR Code, impegnati al massimo per vincere la sfida! Ho sempre ammirato la tua intelligenza, scaltrezza, acuità e furbizia… ma sarai in grado sottopressione di riuscire a risolvere l'enigma in meno di 5 minuti?  Pena: Ti toccherà portare lo zaino!  Concentrati!`,
+        code: "",
+        img: "FOTO06.jpeg"
+      },
+      {
+        title: "Missione 5: Selfie e Panorama",
+        text: `Cima raggiunta! Ora godiamoci il panorama, scrutiamo l'orizzonte e lentamente riprendiamo fiato… “Tra il mare e il cielo, l'orizzonte è il punto esatto in cui i sogni smettono di avere paura.”  Come te la cavi con la geografia e l'orientamento? Riesci a riconoscere il luogo della foto?`,
+        code: "",
+        img: "FOTO07.jpeg"
+      },
+      {
+        title: "Missione 6: Road to Spiaggia di Fetovaia",
+        text: `Non ci resta che scendere da qui e cambiare panorama: è ora di avvicinarci al mare per rigenerarci un po' da questo caldo. Sarà un road cost un po' improvvisato e abbastanza lungo, ma per non annoiarti ho pensato ad un altro semplice gioco! Temendo che potesse finire come nella foto, dovevo inventarmi qualcosa..  Ecco a te un indizio dei paesi che attraverseremo: le lettere mancanti e l'ordine indicato, restituiranno il nome della prossima tappa! Intanto dirigiamoci verso il mare!`,
+        code: "",
+        img: "FOTO08.jpeg"
+      },
+      {
+        title: "Missione 7: Cinema cult",
+        text: `Inizio a pensare che sei in gamba con questi giochetti! E' il momento di gustarci un buon aperitivo e prepararci ad una nuova tappa di questo gioco. “La soluzione a tutto? Probabilmente inizia con uno spritz.” Senza fretta, ma dovrai chiedere al proprietario di mostrarti un QR CODE per continuare.. Mi raccomando presta attenzione: sarà fondamentale per risolvere il prossimo gioco!`,
+        code: "",
+        img: "FOTO09.jpeg"
+      },
+      {
+        title: "Missione 8: Braccia rubate all'agricoltura ",
+        text: `Cosa andiamo a fare da Stefano dei Bagni Iselba?! Semplice! Ci noleggerà un kayak proprio come il protagonista di Into The Wild nella precedente scena. Sarà proprio lui a fornirci un nuovo QR Code per il prossimo compito da affrontare!`,
+        code: "",
+        img: "FOTO10.jpeg"
+      },
+      {
+        title: "Missione 9: Chill e Relax ",
+        text: `La Madonnina della Triglia sarà la nostra meta: mettiamoci in moto! Rinfreschiamoci e rigeneriamoci prima delle prossime tappe. “Non esiste vento favorevole per chi non sa dove andare, ma ogni vento insegna qualcosa a chi naviga.”`,
+        code: "",
+        img: "FOTO11.jpeg"
+      },
+      {
+        title: "Missione 10: Beauty & Fashion ",
+        text: `Hurry-Up! E' arrivato il momento di andare a truccarsi e cambiarsi per la parte finale di questa giornata: per un'esperta del settore come te è un gioco da ragazzi, ma saranno d'accordo anche i nostri due nuovi amici Enrica e Alessandro?  Scopriamolo insieme, ci aspettano presso la Locanda dell'Amicizia a Vallebuia. Ci daranno loro il prossimo codice di sblocco solamente dopo esserci sistemati e resi presentabili.`,
+        code: "",
+        img: "FOTO12.jpeg"
+      },
+      {
+        title: "Missione 11: Aperitivo al Tramonto ",
+        text: `Trucco e Parrucco ok! Dove andiamo? Vasco cantava che “…quando la vita era più facile, si potevano mangiare anche le? Perché la vita è un brivido che vola via E' tutto un equilibrio sopra la follia..” Hai capito il posto? Prova ad aiutarti sempre con Google Maps e inserisci il solito Plus Code qui sotto!`,
+        code: "",
+        img: "FOTO14.jpeg"
+      },
+      {
+        title: "Missione 12: Fiiiiisar che Bartender ",
+        text: `Ho provato a spiegare che hai fatto solamente il corso Fisar ma qui vogliono metterti alla prova vista la tua abilità con il ghiaccio! Vai dietro al bancone e inquadra il QR Code per l'ultima sfida di questa giornata! Se dovesse superare il giudizio del barman, ti darò io l'ultimo codice di sblocco.`,
+        code: "",
+        img: "FOTO15.jpeg"
+      },
+      {
+        title: "Missione 13: Ristorante Al Moro - Viaggi, Sapori, Radici",
+        text: `I viaggi ti insegnano che il mondo è più grande di ogni certezza, i sapori ti ricordano che la vita si riconosce nei dettagli che restano sulla lingua e nella memoria, e le radici sono ciò che ti riporta sempre a casa, anche quando pensi di essertene allontanato davvero. In amore succede qualcosa di simile: ci si incontra come si parte per un viaggio senza mappa, ci si riconosce nei sapori che l'altro risveglia dentro di noi, e si scopre che le radici non sono catene, ma il punto in cui due storie decidono di crescere insieme senza perdersi. Ora andiamo, abbiamo una prenotazione h.21.00!`,
+        code: "",
+        img: "FOTO16.jpeg"
       }
     ];
     const now = new Date();
     const params = new URLSearchParams(window.location.search);
-    const birthdayDate = params.get("birth") ? params.get("birth") : "2026-06-01";
-    const currentDate = params.get("date") ? params.get("date") : [
-      now.getFullYear(),
-      String(now.getMonth() + 1).padStart(2, "0"),
-      String(now.getDate()).padStart(2, "0")
-    ].join("-");
-    const currentTime = params.get("hh") ? parseInt(params.get("hh")) : now.getHours();
+    const birthDate = params.get("birth") ? params.get("birth") : "2026-06-01";
+    const currentDate = params.get("date") ? params.get("date") : [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+    const currentHH = params.get("hh") ? parseInt(params.get("hh")) : now.getHours();
+    const currentMM = params.get("mm") ? parseInt(params.get("mm")) : now.getMinutes();
+    const savedChallenge = params.get("i") ? parseInt(params.get("i")) : localStorage.getItem("challengeIndex");
+    const currentTS = new Date(currentDate + 'T' + String(currentHH).padStart(2, '0') + ':' + String(currentMM).padStart(2, '0') + ':00');
+    const bday00 = new Date(birthDate + 'T00:00:00');
+    const bday0030 = new Date(birthDate + 'T00:30:00');
+    const bday0700 = new Date(birthDate + 'T07:00:00');
+    const bday1800 = new Date(birthDate + 'T18:00:00');
+    const bdayend = new Date(birthDate + 'T23:59:59')
     const app = document.getElementById("app");
-    let currentChallenge = 0
+    let currentChallenge = 0;
+    if (savedChallenge !== null && !isNaN(Number(savedChallenge))) currentChallenge = Number(savedChallenge);
     function renderTooEarly() {
       app.innerHTML = `
-<h1>🎂 Caccia al Tesoro</h1>
-<p>È troppo presto...</p>
-<p>L'avventura non è ancora iniziata 👀</p>
-<div class="footer">Torna alla mezzanotte del 1 giugno 2026 ✨</div>
+<h1>FESTEGGIA, GIOCA E SORRIDI!</h1>
+<p>EHI! Cosa ci fai qui?!</p>
+<p>E' ancora troppo presto!</p>
+<img src="FOTO01.jpeg" class="challenge-img" alt="Troppo presto" />
+<div class="footer">Torna più tardi….</div>
 `;
     }
     function renderBirthdayMessage() {
       app.innerHTML = `
-<h1>🎉 BUON COMPLEANNO 🎉</h1>
-<p>Oggi è il TUO giorno 🥳</p>
-<p>La tua caccia al tesoro inizierà più tardi...</p>
-<p>Imposta la sveglia per le <strong>07:00</strong> ⏰</p>
+<h1>Buon compleanno Giulia ❤️</h1>
+<p>Se è vero che la vita è una somma di momenti, spesso è solo guardando indietro che questi trovano forma e significato.<br>Ti auguro di viverne di intensi, di custodirne di profondi e di saper attendere quelli più felici.</p>
+<p>… ora è il momento di un brindisi, torna più tardi!</p>
+<img src="FOTO02.png" class="challenge-img" alt="Brindisi" />
 `;
     }
+    function renderPreDawn() {
+      app.innerHTML = `
+<h1>Congratulazioni!</h1>
+<p>Inizia ora questa pazzerella giornata dove sarai protagonista di una particolare e interattiva caccia al tesoro! Sei pronta?!</p>
+<p>Considerando ciò che ci aspetta,<br>forse conviene puntare la sveglia alle <strong>07:00</strong> e preparare lo zaino.. 😏</p>
+<p>Non vorremmo trovarti così questa mattina</p>
+<img src="FOTO03.jpeg" class="challenge-img" alt="Sveglia" />
+`;
+    }
+      function renderTooLate() {
+        app.innerHTML = `
+  <h1>Evento Terminato</h1>
+  <p>La caccia al tesoro è terminata o la data inserita è troppo avanti nel tempo.</p>
+  <img src="FOTO01.jpeg" class="challenge-img" alt="Troppo tardi" />
+  <div class="footer">Riprova con una data valida o contatta l'organizzatore.</div>
+  `;
+      }
     function renderChallenge(index) {
         const challenge = challenges[index];
         if (!challenge) {
             app.innerHTML = `
 <h1>🏆 Caccia al Tesoro Completata!</h1>
-<p>Hai risolto tutte le sfide 🎉</p>
-<p>Ora vai a prendere il tuo tesoro di compleanno 💝</p>
+<p>Congratulazioni, hai risolto tutte le sfide 🎉</p>
 <button id="resetBtn" style="background:#999;">Azzera Progressi</button>
 `;
             document.getElementById("resetBtn").addEventListener("click", () => {
@@ -211,15 +288,17 @@ ${challenge.img ? `<img src="${challenge.img}" class="challenge-img" alt="Immagi
 <button id="resetBtn" style="background:#999;">Azzera Progressi</button>
 `;
             document.getElementById("nextBtn").addEventListener("click", () => {
-                document.getElementById("codeSection").classList.remove("hidden");
-            });
-            document.getElementById("resetBtn").addEventListener("click", () => {
-                const confirmReset = confirm("Sei sicuro di voler azzerare i progressi della caccia al tesoro?");
-                if (confirmReset) {
-                    currentChallenge = 0
-                    localStorage.setItem("challengeIndex", currentChallenge);
-                    renderChallenge(currentChallenge);
+              if (!challenge.code) {
+                currentChallenge++;
+                if (currentChallenge > 8 && currentTS < bday1800) {
+                  currentChallenge = 8;
+                  alert("E' il momento di rilassarsi ora, torna alle 18:00...")
                 }
+                localStorage.setItem("challengeIndex", currentChallenge);
+                renderChallenge(currentChallenge);
+              } else {
+                document.getElementById("codeSection").classList.remove("hidden");
+              }
             });
             document.getElementById("submitCode").addEventListener("click", () => {
                 const entered = document.getElementById("codeInput").value;
@@ -231,30 +310,48 @@ ${challenge.img ? `<img src="${challenge.img}" class="challenge-img" alt="Immagi
                 if (entered === challenge.code) {
                     message.innerHTML = `<div class="success">Codice corretto! 🎉</div>`;
                     currentChallenge++;
+                    if (currentChallenge > 8 && currentTS < bday1800) {
+                      currentChallenge = 8;
+                      alert("E' il momento di rilassarsi ora, torna alle 18:00...")
+                    }
                     localStorage.setItem("challengeIndex", currentChallenge);
-                    renderChallenge(currentChallenge)
+                    renderChallenge(currentChallenge);
                 } else {
                     message.innerHTML = `<div class="error">Codice sbagliato 😅</div>`;
                 }
             });
+            document.getElementById("resetBtn").addEventListener("click", () => {
+                const confirmReset = confirm("Sei sicuro di voler azzerare i progressi della caccia al tesoro?");
+                if (confirmReset) {
+                    currentChallenge = 0
+                    localStorage.setItem("challengeIndex", currentChallenge);
+                    renderChallenge(currentChallenge);
+                }
+            });
         }
     }
-    console.log('Time: ' + currentTime)
-    console.log('Date: ' + currentDate)
-    console.log('Birth: ' + birthdayDate)
-    if (currentDate < birthdayDate) {
-        currentChallenge = 0
-        localStorage.setItem("challengeIndex", currentChallenge);
-        renderChallenge(currentChallenge);
-        renderTooEarly();
-    } else if (currentDate == birthdayDate && currentTime < 7) {
-        currentChallenge = 0
-        localStorage.setItem("challengeIndex", currentChallenge);
-        renderChallenge(currentChallenge);
-        renderBirthdayMessage();
+    if (currentTS < bday00) {
+      currentChallenge = 0;
+      localStorage.setItem("challengeIndex", currentChallenge);
+      renderTooEarly();
+    } else if (currentTS >= bday00 && currentTS < bday0030) {
+      currentChallenge = 0;
+      localStorage.setItem("challengeIndex", currentChallenge);
+      renderBirthdayMessage();
+    } else if (currentTS >= bday0030 && currentTS < bday0700) {
+      currentChallenge = 0;
+      localStorage.setItem("challengeIndex", currentChallenge);
+      renderPreDawn();
+    } else if (currentTS > bdayend) {
+      currentChallenge = 0;
+      localStorage.setItem("challengeIndex", currentChallenge);
+      renderTooLate();
+    } else if (currentTS < bday1800 && currentChallenge > 8) {
+      currentChallenge = 8;
+      localStorage.setItem("challengeIndex", currentChallenge);
+      renderChallenge(currentChallenge);
     } else {
-        currentChallenge = parseInt(localStorage.getItem("challengeIndex")) || 0;
-        renderChallenge(currentChallenge);
+      renderChallenge(currentChallenge);
     }
   </script>
 </body>
