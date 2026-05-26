@@ -276,7 +276,7 @@
         } else {
             app.innerHTML = `
 <h1>${challenge.title || "Sfida Senza Titolo"}</h1>
-${challenge.img ? `<img src="${challenge.img}" class="challenge-img" alt="Immagine sfida" onerror="this.onerror=null;this.src='https://via.placeholder.com/320x320?text=Immagine+non+trovata';this.classList.add('placeholder-img');" />` : ""}
+${challenge.img ? `<img src="${challenge.img}" class="challenge-img" alt="Immagine sfida" />` : ""}
 <div class="challenge"><p>${challenge.text || "Nessuna descrizione disponibile."}</p></div>
 <button id="nextBtn">Vai alla Prossima Sfida</button>
 <div id="codeSection" class="hidden">
